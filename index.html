@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Siri AI Assistant</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; text-align: center; padding: 50px; }
+        .box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; width: 90%; max-width: 400px; }
+        input { width: 80%; padding: 10px; border-radius: 20px; border: 1px solid #ccc; margin-bottom: 10px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+        #output { margin-top: 20px; text-align: left; font-size: 14px; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>AI සහායක 🤖</h2>
+        <input type="text" id="ask" placeholder="ප්‍රශ්නය මෙතන ලියන්න...">
+        <button onclick="chat()">සොයන්න</button>
+        <div id="output">පිළිතුර මෙතන පේන්න ගනියි...</div>
+    </div>
+
+    <script type="module">
+        import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+        const API_KEY = "AIzaSyAGgt_6yO-dQCalSnaK1E3Sy3SCc1RVncE"; // මෙතනට ඔයාගේ Key එක දාන්න
+        const genAI = new GoogleGenerativeAI(API_KEY);
+
+        window.chat = async function() {
+            const prompt = document.getElementById("ask").value;
+            const out = document.getElementById("output");
+            out.innerHTML = "මදක් රැඳී සිටින්න්න...";
+            const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+            const result = await model.generateContent(prompt);
+            out.innerHTML = result.response.text();
+        }
+    </script>
+</body>
+</html>
